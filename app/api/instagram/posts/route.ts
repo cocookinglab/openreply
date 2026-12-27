@@ -37,7 +37,7 @@ export async function GET(request: NextRequest) {
     const loadAll = request.nextUrl.searchParams.get("all") === "true";
     let posts;
     if (loadAll) {
-      posts = await getAllUserMedia({ context: accessToken, max: 300 });
+      posts = await getAllUserMedia({ context: accessToken, max: 1000 });
     } else {
       const limitParam = request.nextUrl.searchParams.get("limit");
       const parsedLimit = limitParam ? Number.parseInt(limitParam, 10) : 25;
